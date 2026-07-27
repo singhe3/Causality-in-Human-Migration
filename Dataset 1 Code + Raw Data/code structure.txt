@@ -1,0 +1,23 @@
+The code for producing the dataset is broken down into 4 steps (referred as "rounds").
+
+I will just comment a high level breakdown of each code file at the very top (for the years 2018-21, as the model only uses that).
+
+1. first_round: for extracting fatalities from ACLED data and displacement from Migration Data.
+
+extract_names_acled.py takes care of all the name variations that may arise in the raw data.
+acledcode.py uses the ACLED raw data ("ACLED Data_2026-06-11 (2)") for extracting fatalities data from each date and province.
+for extracting migration numbers; Migration_2018.py uses "afghanistan_conflict_displacements_2018". Same is done for the years 2017-21.
+
+2. second_round: for filling out the missing provinces with 0s (adding more raws).
+Same code file (filling_months.py) is used for both fatalities and the displacemtn data.
+
+3. third_round: 
+
+first merge_disp.py is ranned which produces "displacement_2017_2021_complete_merged"
+then merge.py is ranned which produces "displacement_fatalities_combined_4cols".
+
+4. fourth_round:
+
+Finally final.py takes "EditedVersion_with_Population" (was manually fixed for the missing data) to produce "EditedVersion_with_Lags_1_2_FIXED".
+
+Note: I tested the models in the report on "EditedVersion_with_Lags_1_2"
