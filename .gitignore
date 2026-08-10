@@ -1,0 +1,14 @@
+﻿.venv/
+__pycache__/
+*.log
+.env
+*.pkl
+.DS_Store
+*.pyc
+*.xlsx
+*.csv
+data/raw/*
+data/clean/*
+data/output/*
+*.ipynb_checkpoints/
+report/figures/
